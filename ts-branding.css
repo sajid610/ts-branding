@@ -242,6 +242,35 @@ html body .switchyard-accounts-directory .switchyard-directory-row.is-current .s
   color: #fff !important;
 }
 
+/* ===== 11. Launchpad, Pinned header and Quick filters (added in 1.0.1) ===== */
+/* Launchpad label: the CRM sets its color inside a CSS layer, so this rule also needs a layer to win */
+@layer ts-branding {
+  html body .switchyard-sidebar .is-launchpad-row .switchyard-nav-label {
+    color: #fff !important;
+  }
+}
+/* Launchpad progress bar: white on a soft white track */
+html body .switchyard-sidebar .switchyard-launchpad-bar {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+html body .switchyard-sidebar .switchyard-launchpad-bar > span {
+  background: #fff !important;
+}
+/* "PINNED" label and "All products" link */
+html body .switchyard-sidebar .switchyard-recent-header,
+html body .switchyard-sidebar .switchyard-recent-header *:not(svg):not(path) {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+html body .switchyard-sidebar .switchyard-recent-header svg,
+html body .switchyard-sidebar .switchyard-recent-header svg * {
+  stroke: rgba(255, 255, 255, 0.7) !important;
+}
+/* "Quick filters" on the dashboard */
+html body #location_dashboard-btn-add_quick_filters,
+html body #location_dashboard-btn-add_quick_filters * {
+  color: #b78e80 !important;
+}
+
 /* ===================== PART C: BRAND ACCENT COLORS (OPTIONAL) =====================
    Changes the default blue accent ("New" button, "Quick filters", links, some icons)
    to the mauve palette. Delete this part if you only want the sidebar and top bar changed. */
