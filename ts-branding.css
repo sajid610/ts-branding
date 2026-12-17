@@ -1,0 +1,288 @@
+/* =========================================================
+   Taft Systems branding for the NEW UI
+   Part A: greeting bar (dashboard)
+   Part B: sidebar and top bar
+   Part C: brand accent colors (optional, delete if not wanted)
+   ========================================================= */
+
+/* ===================== PART A: GREETING BAR ===================== */
+.gb-bar{position:relative;margin:12px 16px 4px;padding:16px 24px;border-radius:14px;overflow:hidden;isolation:isolate;background:#14110f;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 26px rgba(16,24,40,.18);animation:gbIn .7s cubic-bezier(.2,.7,.2,1) both}
+.gb-bar::before{content:"";position:absolute;z-index:-2;top:-80%;left:-20%;width:140%;height:260%;pointer-events:none;background:radial-gradient(38% 46% at 18% 38%,rgba(214,150,126,.95),transparent 72%),radial-gradient(34% 44% at 74% 62%,rgba(196,120,98,.85),transparent 72%),radial-gradient(28% 34% at 50% 20%,rgba(255,214,196,.5),transparent 72%);filter:blur(8px);animation:gbAurora 14s ease-in-out infinite alternate}
+.gb-bar::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 70%);mask-image:linear-gradient(90deg,#000 0%,transparent 70%)}
+.gb-inner{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.gb-hello{margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.gb-name{background:linear-gradient(90deg,#ffe3d6,#e8b8a4 60%,#cba596);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gb-wave{display:inline-block;transform-origin:70% 70%;animation:gbWave 5s ease-in-out infinite}
+.gb-sub{margin:2px 0 0;font-size:13px;line-height:18px;font-weight:400;color:rgba(255,255,255,.72)}
+.gb-right{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.gb-stack{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.gb-eyebrow{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;padding:4px 16px;border-radius:999px;font-size:10px;line-height:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gb-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#f3c9b8;box-shadow:0 0 0 0 rgba(243,201,184,.6);animation:gbPulse 2.4s ease-out infinite}
+.gb-right a{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:12px;line-height:14px;font-weight:600;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.gb-right a::after{content:"\2192";transition:transform .2s ease}
+.gb-right a.gb-primary{color:#14110f;background:#fff;border-color:#fff}
+.gb-right a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.gb-right a:not(.gb-primary):hover{background:rgba(255,255,255,.18)}
+.gb-right a:hover::after{transform:translateX(3px)}
+.gb-left{animation:gbIn .7s .05s cubic-bezier(.2,.7,.2,1) both}
+.gb-right{animation:gbIn .7s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gbAurora{0%{transform:translate3d(-6%,0,0) rotate(-3deg)}100%{transform:translate3d(8%,4%,0) rotate(4deg)}}
+@keyframes gbPulse{0%{box-shadow:0 0 0 0 rgba(243,201,184,.55)}70%{box-shadow:0 0 0 7px rgba(243,201,184,0)}100%{box-shadow:0 0 0 0 rgba(243,201,184,0)}}
+@keyframes gbWave{0%{transform:rotate(0)}4%{transform:rotate(16deg)}8%{transform:rotate(-8deg)}12%{transform:rotate(16deg)}16%{transform:rotate(-4deg)}20%{transform:rotate(12deg)}26%,100%{transform:rotate(0)}}
+@keyframes gbIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:700px){.gb-bar{padding:14px 16px}.gb-hello{font-size:19px;line-height:25px}}
+@media (prefers-reduced-motion:reduce){.gb-bar,.gb-bar::before,.gb-eyebrow::before,.gb-wave,.gb-left,.gb-right{animation:none}}
+
+/* ===================== PART B: SIDEBAR AND TOP BAR ===================== */
+
+/* ===== 1. Gradient backgrounds ===== */
+.switchyard-navigation-frame,
+.switchyard-account-rail-slot,
+.switchyard-account-rail,
+.switchyard-sidebar {
+  background: linear-gradient(20deg, #000 40%, #8a6458 100%) !important;
+}
+.switchyard-topbar {
+  background: linear-gradient(90deg, #000 30%, #8a6458 100%) !important;
+}
+
+/* ===== 2. White text and icons ===== */
+.switchyard-sidebar .switchyard-nav-label,
+.switchyard-sidebar .switchyard-recent-label,
+.switchyard-sidebar .switchyard-workspace-label,
+.switchyard-sidebar .switchyard-sidebar-search-label,
+.switchyard-sidebar svg,
+.switchyard-sidebar i,
+.switchyard-sidebar kbd,
+.switchyard-nav-action-pill,
+.switchyard-nav-action-pill *,
+.switchyard-top-ask-ai,
+.switchyard-top-ask-ai * {
+  color: #fff !important;
+}
+.switchyard-nav-action-pill {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ===== 3. Active menu item and active menu group: white pill, dark text and icon ===== */
+html body .switchyard-sidebar .switchyard-nav-item.is-active,
+html body .switchyard-sidebar .switchyard-nav-item.is-active * {
+  color: #000 !important;
+}
+html body .switchyard-sidebar .switchyard-nav-item.is-active svg,
+html body .switchyard-sidebar .switchyard-nav-item.is-active svg * {
+  stroke: #000 !important;
+}
+html body .switchyard-sidebar .switchyard-nav-group.is-route-section *:not(svg):not(path):not(rect):not(circle) {
+  color: #000 !important;
+}
+html body .switchyard-sidebar .switchyard-nav-group.is-route-section svg,
+html body .switchyard-sidebar .switchyard-nav-group.is-route-section svg * {
+  stroke: #000 !important;
+}
+/* keep the arrow visible on the active group */
+html body .switchyard-sidebar .switchyard-nav-group.is-route-section .switchyard-chevron {
+  opacity: 1 !important;
+}
+
+/* ===== 4. Pinned items: hover color, shortcut label, pin button ===== */
+html body .switchyard-sidebar .switchyard-recent-item:hover {
+  background-image: linear-gradient(#b78e80, #b78e80) !important;
+  box-shadow: inset 0 0 0 100px #b78e80 !important;
+  border-radius: 8px;
+}
+.switchyard-recent-item .switchyard-recent-label {
+  color: #fff !important;
+}
+.switchyard-recent-item .switchyard-recent-shortcut {
+  background: rgba(0, 0, 0, 0.35) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+html body .switchyard-sidebar .switchyard-recent-pin:hover {
+  background-image: linear-gradient(#000, #000) !important;
+  box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 6px;
+}
+html body .switchyard-sidebar .switchyard-recent-pin:hover svg,
+html body .switchyard-sidebar .switchyard-recent-pin:hover svg * {
+  stroke: #fff !important;
+  color: #fff !important;
+  fill: #fff !important;
+}
+
+/* ===== 5. Top bar: text, icons and hover ===== */
+html body .switchyard-topbar,
+html body .switchyard-topbar *:not(svg):not(path):not(rect):not(circle),
+html body .switchyard-topbar [class*="loading"],
+html body .switchyard-topbar [class*="loading"] * {
+  color: #fff !important;
+}
+html body .switchyard-topbar svg,
+html body .switchyard-topbar svg * {
+  stroke: #fff;
+}
+html body .switchyard-top-actions button:not(.switchyard-top-ask-ai):hover {
+  background: #b78e80 !important;
+  box-shadow: none !important;
+}
+html body .switchyard-top-actions button:not(.switchyard-top-ask-ai):hover svg,
+html body .switchyard-top-actions button:not(.switchyard-top-ask-ai):hover svg * {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+/* ===== 6. Ask AI button: hover ===== */
+html body .switchyard-topbar button.switchyard-top-ask-ai.hr-button:hover {
+  transition: none !important;
+  background-image: linear-gradient(#b78e80, #b78e80) !important;
+  box-shadow: inset 0 0 0 100px #b78e80 !important;
+}
+html body .switchyard-top-actions button.switchyard-top-ask-ai:hover *,
+html body .switchyard-top-actions button.switchyard-top-ask-ai:hover svg,
+html body .switchyard-top-actions button.switchyard-top-ask-ai:hover svg * {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+/* ===== 7. Sub-account switcher: names, search, labels ===== */
+html body .switchyard-accounts-directory *:not(svg):not(path):not(.switchyard-directory-agency-row *):not(button[aria-current="page"] *):not(.switchyard-directory-create-row *) {
+  color: #fff !important;
+}
+html body .switchyard-accounts-directory-list [class*="label"],
+html body .switchyard-accounts-directory-list [class*="heading"],
+html body .switchyard-accounts-directory-list [class*="title"] {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+html body .switchyard-accounts-directory input::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+html body .switchyard-accounts-directory svg,
+html body .switchyard-accounts-directory svg * {
+  stroke: #fff !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-create-row svg,
+html body .switchyard-accounts-directory .switchyard-directory-create-row svg * {
+  stroke: #000 !important;
+}
+html body .switchyard-accounts-directory button[aria-current="page"] .switchyard-directory-name {
+  color: #000 !important;
+}
+
+/* ===== 8. Switcher: agency name at the top, manage and close buttons ===== */
+html body .switchyard-accounts-directory .switchyard-directory-agency-row .switchyard-directory-agency-name {
+  color: #fff !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-agency-row svg,
+html body .switchyard-accounts-directory .switchyard-directory-agency-row svg * {
+  stroke: #fff !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-agency-row:hover,
+html body .switchyard-accounts-directory .switchyard-directory-select-mode:hover,
+html body .switchyard-accounts-directory .switchyard-directory-close:hover {
+  background-image: linear-gradient(#b78e80, #b78e80) !important;
+  box-shadow: inset 0 0 0 100px #b78e80 !important;
+  border-radius: 8px;
+}
+html body .switchyard-accounts-directory .switchyard-directory-select-mode:hover svg,
+html body .switchyard-accounts-directory .switchyard-directory-select-mode:hover svg * {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+
+/* ===== 9. Switcher: recent searches ===== */
+html body .switchyard-accounts-directory .switchyard-directory-recent-search:hover {
+  background-image: linear-gradient(#b78e80, #b78e80) !important;
+  box-shadow: inset 0 0 0 100px #b78e80 !important;
+  border-radius: 8px;
+}
+html body .switchyard-accounts-directory .switchyard-directory-recent-search-fill,
+html body .switchyard-accounts-directory .switchyard-directory-recent-search-fill:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-recent-search-text {
+  color: #fff !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-recent-search-arrow:hover {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)) !important;
+  box-shadow: none !important;
+  border-radius: 6px;
+}
+html body .switchyard-accounts-directory .switchyard-directory-recent-search-arrow svg,
+html body .switchyard-accounts-directory .switchyard-directory-recent-search-arrow svg * {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+
+/* ===== 10. Switcher: pin buttons ===== */
+html body .switchyard-accounts-directory .switchyard-directory-pin:hover {
+  background-image: linear-gradient(#b78e80, #b78e80) !important;
+  box-shadow: inset 0 0 0 100px #b78e80 !important;
+  border-radius: 6px;
+}
+html body .switchyard-accounts-directory .switchyard-directory-pin:hover svg,
+html body .switchyard-accounts-directory .switchyard-directory-pin:hover svg * {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+/* current (active) account row: pin always visible, dark on the white row */
+html body .switchyard-accounts-directory .switchyard-directory-row.is-current .switchyard-directory-pin {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-row.is-current .switchyard-directory-pin svg,
+html body .switchyard-accounts-directory .switchyard-directory-row.is-current .switchyard-directory-pin svg * {
+  stroke: #000 !important;
+  color: #000 !important;
+}
+html body .switchyard-accounts-directory .switchyard-directory-row.is-current .switchyard-directory-pin:hover svg,
+html body .switchyard-accounts-directory .switchyard-directory-row.is-current .switchyard-directory-pin:hover svg * {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+
+/* ===================== PART C: BRAND ACCENT COLORS (OPTIONAL) =====================
+   Changes the default blue accent ("New" button, "Quick filters", links, some icons)
+   to the mauve palette. Delete this part if you only want the sidebar and top bar changed. */
+:root,
+body {
+  --primary: #b78e80;
+  --custom-primary: #b78e80;
+  --custom-primary-border-color: rgba(183, 142, 128, 0.15);
+  --app-shell-brand: #a67c6e;
+  --primary-25: #fcf8f6;
+  --primary-50: #f8f0ed;
+  --primary-100: #f0e0da;
+  --primary-200: #e4cbc1;
+  --primary-300: #d3ada0;
+  --primary-400: #c49d8e;
+  --primary-500: #b78e80;
+  --primary-600: #a67c6e;
+  --primary-700: #8a6458;
+  --primary-800: #6e4f45;
+  --primary-900: #523a33;
+}
+.text-primary-500,
+.text-primary-600,
+.text-primary-700,
+.text-primary-800 {
+  color: #8a6458 !important;
+}
+.bg-primary-50 {
+  background-color: #f8f0ed !important;
+}
+.bg-primary-100 {
+  background-color: #f0e0da !important;
+}
+.bg-primary-500,
+.bg-primary-600,
+.bg-primary-700 {
+  background-color: #a67c6e !important;
+}
+.border-primary-200,
+.border-primary-300,
+.border-primary-500,
+.border-primary-600 {
+  border-color: #d3ada0 !important;
+}
